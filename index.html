@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100912"><meta name="description" content="After Dark: a wild, playful couples game for two consenting adults.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+<title>After Dark — Wild Edition</title>
+</head>
+<body>
+<div class="ambient a1"></div><div class="ambient a2"></div>
+<main class="shell">
+<header class="header"><div class="logo"><span>☾</span><div><small>THE COUPLES GAME</small><strong>AFTER <i>DARK</i></strong></div></div><button class="roundbtn" id="helpBtn" aria-label="Rules">?</button></header>
+<section class="hero"><p class="kicker">WILD EDITION · JUST THE TWO OF YOU</p><h1>Make tonight<br><em>memorable.</em></h1><p class="lede">Daring prompts, playful surprises and custom challenges. Pass on anything. Keep the fun mutual.</p></section>
+
+<section class="screen active" id="home">
+<div class="glass">
+<div class="step"><span>01</span><div><b>Choose your energy</b><small>Pick the kind of trouble you're in the mood for.</small></div></div>
+<div class="moodgrid">
+<button class="mood chosen" data-mood="mix"><span>🎲</span><b>Surprise me</b><small>A bit of everything</small></button>
+<button class="mood" data-mood="flirt"><span>💋</span><b>Flirt</b><small>Teasing & chemistry</small></button>
+<button class="mood" data-mood="dare"><span>🔥</span><b>Dare</b><small>Bold & playful</small></button>
+<button class="mood" data-mood="connect"><span>🖤</span><b>Closer</b><small>Intimate conversations</small></button>
+<button class="mood" data-mood="wild"><span>🌶️</span><b>Wild card</b><small>Unexpected twists</small></button>
+<button class="mood" data-mood="custom"><span>✍️</span><b>Your own</b><small>Custom challenges</small></button>
+</div>
+<div class="step intensity"><span>02</span><div><b>Set the heat</b><small>Choose a level you're both happy with.</small></div></div>
+<div class="heatrow"><span>Soft</span><input type="range" min="1" max="3" value="3" id="heat"><span>Wild</span></div><div class="heatname" id="heatName">WILD · LEVEL 3</div>
+<div class="notice"><span>♡</span><p><b>Mutual yes, always.</b> Agree your boundaries first. Either player can skip, pause or stop without explanation.</p></div>
+<button class="mainbtn" id="playBtn">START THE NIGHT <span>↗</span></button>
+</div>
+<div class="minirow"><span>✦ No account</span><span>✦ One-phone play</span><span>✦ Works offline</span></div>
+</section>
+
+<section class="screen" id="play">
+<div class="playhead"><div><p class="kicker" id="category">WILDCARD</p><h2 id="who">PLAYER ONE</h2></div><div class="counter"><small>ROUND</small><b id="round">01</b></div></div>
+<div class="prompt">
+<div class="prompttop"><span id="tag">THE CHALLENGE</span><span>✦</span></div>
+<div class="promptbody"><div class="bigicon" id="emoji">🌶️</div><h2 id="challenge">Your challenge appears here.</h2><p id="detail">Take your time. Make it your own.</p></div>
+<div class="promptfoot"><span>AFTER DARK · WILD EDITION</span><span id="heatTag">LEVEL 3</span></div>
+</div>
+<div class="turnhint" id="turnHint">Hand the phone to Player One.</div>
+<div class="playbuttons"><button class="skipbtn" id="skipBtn">PASS / SKIP</button><button class="mainbtn donebtn" id="doneBtn">WE DID IT <span>✦</span></button></div>
+<div class="utility"><button id="addBtn">＋ Add a custom challenge</button><button id="pauseBtn">Ⅱ Pause game</button></div>
+</section>
+
+<section class="screen" id="custom">
+<div class="subhead"><button class="back" id="backBtn">← Back</button><p class="kicker">MAKE IT YOURS</p><h2>Your challenges</h2><p class="lede">Add private in-jokes, date ideas or playful dares. Saved on this device only.</p></div>
+<div class="glass">
+<label for="customText">Write a challenge</label><textarea id="customText" maxlength="220" placeholder="e.g. Recreate our funniest first-date moment..."></textarea>
+<label for="customType">Category</label><select id="customType"><option value="custom">Your own</option><option value="flirt">Flirt</option><option value="dare">Dare</option><option value="connect">Closer</option><option value="wild">Wild card</option></select>
+<button class="mainbtn" id="saveCustom">SAVE CHALLENGE <span>＋</span></button>
+<p class="smallmuted">Your custom prompts stay in this browser. Don't add anything either person would consider private or unsafe to store on a shared phone.</p>
+<div id="customList" class="customlist"></div>
+</div>
+</section>
+<footer>MADE FOR TWO · KEEP IT KIND, KEEP IT CONSENSUAL</footer>
+</main>
+
+<dialog id="modal"><button class="x" id="closeModal">×</button><p class="kicker">A QUICK CHECK-IN</p><h2 id="modalTitle">Pause & check in</h2><p id="modalText">Either of you can pass, change the vibe or stop at any time. A challenge is an invitation, never an obligation.</p><div class="modalactions"><button class="skipbtn" id="modalStay">BACK TO GAME</button><button class="mainbtn" id="modalHome">END SESSION</button></div></dialog>
+<script src="app.js"></script>
+</body></html>
