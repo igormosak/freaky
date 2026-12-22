@@ -2,60 +2,59 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#100912"><meta name="description" content="After Dark: a wild, playful couples game for two consenting adults.">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg"><link rel="stylesheet" href="style.css">
-<title>After Dark — Wild Edition</title>
+<meta name="theme-color" content="#10090d"><meta name="description" content="A private, offline couples adventure game.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css"><title>AFTER DARK — Unlocked</title>
 </head>
 <body>
-<div class="ambient a1"></div><div class="ambient a2"></div>
-<main class="shell">
-<header class="header"><div class="logo"><span>☾</span><div><small>THE COUPLES GAME</small><strong>AFTER <i>DARK</i></strong></div></div><button class="roundbtn" id="helpBtn" aria-label="Rules">?</button></header>
-<section class="hero"><p class="kicker">WILD EDITION · JUST THE TWO OF YOU</p><h1>Make tonight<br><em>memorable.</em></h1><p class="lede">Daring prompts, playful surprises and custom challenges. Pass on anything. Keep the fun mutual.</p></section>
-
-<section class="screen active" id="home">
-<div class="glass">
-<div class="step"><span>01</span><div><b>Choose your energy</b><small>Pick the kind of trouble you're in the mood for.</small></div></div>
-<div class="moodgrid">
-<button class="mood chosen" data-mood="mix"><span>🎲</span><b>Surprise me</b><small>A bit of everything</small></button>
-<button class="mood" data-mood="flirt"><span>💋</span><b>Flirt</b><small>Teasing & chemistry</small></button>
-<button class="mood" data-mood="dare"><span>🔥</span><b>Dare</b><small>Bold & playful</small></button>
-<button class="mood" data-mood="connect"><span>🖤</span><b>Closer</b><small>Intimate conversations</small></button>
-<button class="mood" data-mood="wild"><span>🌶️</span><b>Wild card</b><small>Unexpected twists</small></button>
-<button class="mood" data-mood="custom"><span>✍️</span><b>Your own</b><small>Custom challenges</small></button>
-</div>
-<div class="step intensity"><span>02</span><div><b>Set the heat</b><small>Choose a level you're both happy with.</small></div></div>
-<div class="heatrow"><span>Soft</span><input type="range" min="1" max="3" value="3" id="heat"><span>Wild</span></div><div class="heatname" id="heatName">WILD · LEVEL 3</div>
-<div class="notice"><span>♡</span><p><b>Mutual yes, always.</b> Agree your boundaries first. Either player can skip, pause or stop without explanation.</p></div>
-<button class="mainbtn" id="playBtn">START THE NIGHT <span>↗</span></button>
-</div>
-<div class="minirow"><span>✦ No account</span><span>✦ One-phone play</span><span>✦ Works offline</span></div>
+<header class="top">
+  <div><p class="eyebrow">A PRIVATE COUPLES GAME</p><h1>AFTER <span>DARK</span></h1></div>
+  <button id="installHelp" class="ghost small">Install on iPhone</button>
+</header>
+<main>
+<section class="intro panel">
+ <div class="tag">UNLOCKED EDITION · 18+</div>
+ <h2>Less talking.<br><em>More exploring.</em></h2>
+ <p>Pick a deck, set your comfort level, then draw a card. Every activity is an invitation—not an obligation. Either player can pass, pause or stop.</p>
 </section>
-
-<section class="screen" id="play">
-<div class="playhead"><div><p class="kicker" id="category">WILDCARD</p><h2 id="who">PLAYER ONE</h2></div><div class="counter"><small>ROUND</small><b id="round">01</b></div></div>
-<div class="prompt">
-<div class="prompttop"><span id="tag">THE CHALLENGE</span><span>✦</span></div>
-<div class="promptbody"><div class="bigicon" id="emoji">🌶️</div><h2 id="challenge">Your challenge appears here.</h2><p id="detail">Take your time. Make it your own.</p></div>
-<div class="promptfoot"><span>AFTER DARK · WILD EDITION</span><span id="heatTag">LEVEL 3</span></div>
-</div>
-<div class="turnhint" id="turnHint">Hand the phone to Player One.</div>
-<div class="playbuttons"><button class="skipbtn" id="skipBtn">PASS / SKIP</button><button class="mainbtn donebtn" id="doneBtn">WE DID IT <span>✦</span></button></div>
-<div class="utility"><button id="addBtn">＋ Add a custom challenge</button><button id="pauseBtn">Ⅱ Pause game</button></div>
+<section class="panel setup">
+ <div class="section-head"><div><p class="eyebrow">YOUR SESSION</p><h2>Set the mood</h2></div><span class="pill">Together · one phone</span></div>
+ <label for="deck">Choose a deck</label>
+ <select id="deck">
+  <option value="all">Everything — mixed deck</option><option value="tease">Tease & anticipation</option><option value="power">Power & roleplay</option><option value="senses">Senses & sensation</option><option value="discovery">Kink discovery</option><option value="connection">Intimacy & connection</option><option value="wild">Wild cards</option>
+ </select>
+ <label>Intensity</label>
+ <div class="levels" role="group" aria-label="Intensity">
+  <button data-level="1" class="level">1 · Warm up</button><button data-level="2" class="level active">2 · Adventurous</button><button data-level="3" class="level">3 · Bold</button>
+ </div>
+ <div class="players"><div><label for="p1">Player one</label><input id="p1" value="Player One" maxlength="20"></div><div><label for="p2">Player two</label><input id="p2" value="Player Two" maxlength="20"></div></div>
+ <div class="toggles"><label class="check"><input type="checkbox" id="skipUsed" checked> Hide cards after drawing</label><label class="check"><input type="checkbox" id="includeMaybe" checked> Include “curious / discuss first” cards</label></div>
 </section>
-
-<section class="screen" id="custom">
-<div class="subhead"><button class="back" id="backBtn">← Back</button><p class="kicker">MAKE IT YOURS</p><h2>Your challenges</h2><p class="lede">Add private in-jokes, date ideas or playful dares. Saved on this device only.</p></div>
-<div class="glass">
-<label for="customText">Write a challenge</label><textarea id="customText" maxlength="220" placeholder="e.g. Recreate our funniest first-date moment..."></textarea>
-<label for="customType">Category</label><select id="customType"><option value="custom">Your own</option><option value="flirt">Flirt</option><option value="dare">Dare</option><option value="connect">Closer</option><option value="wild">Wild card</option></select>
-<button class="mainbtn" id="saveCustom">SAVE CHALLENGE <span>＋</span></button>
-<p class="smallmuted">Your custom prompts stay in this browser. Don't add anything either person would consider private or unsafe to store on a shared phone.</p>
-<div id="customList" class="customlist"></div>
-</div>
+<section class="play panel">
+ <div class="section-head"><div><p class="eyebrow">THE NEXT MOVE</p><h2 id="turnTitle">Player One's turn</h2></div><span id="counter" class="pill">Ready when you are</span></div>
+ <article id="card" class="challenge">
+  <div class="card-top"><span id="category">YOUR DECK</span><span id="levelLabel">LEVEL 2</span></div>
+  <div class="card-content"><p class="card-number">01</p><h3>Draw your first card</h3><p>Choose your deck and tap the button below. Your next activity is waiting.</p></div>
+  <div class="card-foot">BOTH YES · NO PRESSURE · HAVE FUN</div>
+ </article>
+ <div class="actions"><button id="draw" class="primary">Draw a card <span>↗</span></button><button id="pass" class="secondary">Pass</button><button id="fav" class="secondary" disabled>♡ Save</button></div>
+ <div class="actions lower"><button id="pause" class="ghost">Pause session</button><button id="end" class="ghost">End & reset</button></div>
 </section>
-<footer>MADE FOR TWO · KEEP IT KIND, KEEP IT CONSENSUAL</footer>
+<section class="panel tools">
+ <div class="section-head"><div><p class="eyebrow">MAKE IT YOURS</p><h2>Your private decks</h2></div></div>
+ <div class="toolgrid">
+  <button class="tool" id="showGlossary"><b>⌕</b><span><strong>Kink glossary</strong><small>Learn the language & safety basics</small></span></button>
+  <button class="tool" id="showSaved"><b>♡</b><span><strong>Saved cards</strong><small>Your favourites on this device</small></span></button>
+  <button class="tool" id="showCustom"><b>＋</b><span><strong>Write a card</strong><small>Add your own couple challenges</small></span></button>
+  <button class="tool" id="showRules"><b>✳</b><span><strong>Boundaries & safety</strong><small>Agree before you begin</small></span></button>
+ </div>
+</section>
+<section id="drawer" class="panel drawer hidden" aria-live="polite">
+ <div class="section-head"><h2 id="drawerTitle">Details</h2><button id="closeDrawer" class="ghost">Close ✕</button></div>
+ <div id="drawerBody"></div>
+</section>
+<footer><p>AFTER DARK · Made for consenting adults, 18+.</p><p>Private by design: custom cards and favourites stay in this browser. No account, ads or API.</p></footer>
 </main>
-
-<dialog id="modal"><button class="x" id="closeModal">×</button><p class="kicker">A QUICK CHECK-IN</p><h2 id="modalTitle">Pause & check in</h2><p id="modalText">Either of you can pass, change the vibe or stop at any time. A challenge is an invitation, never an obligation.</p><div class="modalactions"><button class="skipbtn" id="modalStay">BACK TO GAME</button><button class="mainbtn" id="modalHome">END SESSION</button></div></dialog>
+<div id="toast" role="status" class="toast"></div>
 <script src="app.js"></script>
 </body></html>

@@ -1,53 +1,64 @@
-const bank={
-flirt:[
-{e:"💋",t:"Compliment with a twist",d:"Tell your partner what you find irresistible about them—then explain the moment you first noticed it.",min:1},
-{e:"😉",t:"The slow-burn stare",d:"Hold eye contact for 30 seconds. No talking. Whoever laughs first gives the other a sincere compliment.",min:1},
-{e:"🌹",t:"Recreate the spark",d:"Recreate the way you flirted when you first got together. Make it as charmingly awkward as you like.",min:2},
-{e:"💌",t:"A secret invitation",d:"Whisper an idea for a date you'd love to go on. Your partner can accept, edit or invent a better one.",min:2},
-{e:"✨",t:"One-minute charm offensive",d:"You have one minute to make your partner blush using only words. Keep it affectionate and respectful.",min:3}
-],
-dare:[
-{e:"🎭",t:"The dramatic reunion",d:"Act out a wildly over-the-top reunion after being apart for a year. Give it your best soap-opera performance.",min:1},
-{e:"💃",t:"Kitchen dance-off",d:"Choose a song and dance together until it ends. Bonus points for an unnecessarily dramatic finale.",min:1},
-{e:"🎬",t:"Rom-com director",d:"One partner directs a 30-second romantic comedy scene. Swap roles for the sequel.",min:2},
-{e:"🗝️",t:"Choose your adventure",d:"Offer two affectionate, comfortable surprises. Your partner chooses which one happens.",min:2},
-{e:"🔥",t:"The bold invitation",d:"Invite your partner to plan a date-night surprise. Agree together on boundaries, budget and timing.",min:3}
-],
-connect:[
-{e:"🖤",t:"The little things",d:"Name one small thing your partner does that makes you feel loved, even if they don't realise it.",min:1},
-{e:"🌙",t:"A future snapshot",d:"Describe a perfect ordinary evening together five years from now. What details make it feel special?",min:1},
-{e:"🫶",t:"Feel seen",d:"What helps you feel most understood when you've had a difficult day? Listen without fixing.",min:2},
-{e:"💭",t:"A shared adventure",d:"Name an experience you'd love to try together. Make a tiny first step you could take this month.",min:2},
-{e:"❤️",t:"The honest check-in",d:"Share one thing you'd like more of in your relationship. Ask what your partner would like, too.",min:3}
-],
-wild:[
-{e:"🎲",t:"Mystery soundtrack",d:"Pick a song that sums up your relationship. Play 20 seconds and explain your choice.",min:1},
-{e:"🕵️",t:"Two truths and a maybe",d:"Share two true things you'd love to do together and one ridiculous possibility. Guess each other's favourite.",min:1},
-{e:"🌶️",t:"Spin the evening",d:"Take turns naming a date idea. You each get one veto, then choose the idea that excites you both.",min:2},
-{e:"🎁",t:"The mystery menu",d:"Each write down one tiny treat, one affectionate gesture and one fun activity. Shuffle and pick one each.",min:2},
-{e:"🚀",t:"Make a pact",d:"Invent a playful couple's tradition you'll try this week. Give it a name and a ridiculous secret handshake.",min:3}
-]};
+const cards = [
+{cat:"tease",level:1,title:"The 60-second kiss",body:"Set a one-minute timer. Kiss slowly, stay present, and stop when the timer ends. No phones, no rushing."},
+{cat:"tease",level:1,title:"Choose the soundtrack",body:"One partner picks a song. Stay close and move together until it ends. The chooser sets the mood; the other can change the track at any time."},
+{cat:"tease",level:2,title:"Build the anticipation",body:"Take turns giving your partner three specific, sincere compliments. Make each one about something you genuinely find attractive."},
+{cat:"tease",level:2,title:"The outfit reveal",body:"Choose an outfit or accessory for each other from items you already own. Get dressed separately, then make a dramatic reveal."},
+{cat:"tease",level:3,title:"No-words round",body:"For two minutes, communicate only with eye contact, gestures and affectionate touch that you've already agreed is welcome. Speak up immediately if either of you wants to stop."},
+{cat:"power",level:1,title:"Take the director's chair",body:"One partner directs a playful, non-sexual scene for two minutes: choose the music, pose and setting. Swap roles next round."},
+{cat:"power",level:2,title:"Role reversal",body:"Swap your usual roles in a fictional date-night scene. Agree on the characters and limits first; stay in character only while both enjoy it."},
+{cat:"power",level:2,title:"Three playful requests",body:"The active player makes three light-hearted requests—such as choosing a song, fetching a drink or giving a compliment. The other can accept, modify or pass on each one."},
+{cat:"power",level:3,title:"Write the scene rules",body:"Together write three rules, one stop signal and one aftercare idea for a fictional power-exchange scene. Do not start until both agree."},
+{cat:"senses",level:1,title:"Texture detective",body:"Collect three clean, soft household fabrics. With eyes open, take turns guessing each texture by touch on your own hand or forearm."},
+{cat:"senses",level:2,title:"Blindfolded soundscape",body:"One partner wears a comfortable blindfold while the other plays three short, pre-selected sounds. Guess each sound, then swap. Keep the room safe and clear."},
+{cat:"senses",level:2,title:"Scent pairings",body:"Choose two familiar, skin-safe scents. Smell each from the container, not directly on skin, and pick a favourite mood for each."},
+{cat:"senses",level:3,title:"Sensory menu",body:"Each partner chooses one welcome sensation from a menu you agree on—soft fabric, warm hands, cool air or music. Try one at a time and check in after each."},
+{cat:"discovery",level:1,title:"Material moodboard",body:"Look through clothes or accessories you own. Each pick one material—silk, satin, velvet, denim or leather-look—and build a shared style theme."},
+{cat:"discovery",level:2,title:"Kink glossary swap",body:"Open the glossary. Each choose one unfamiliar term, read its definition and safety note, then mark it yes, maybe or no. No activity is implied by curiosity."},
+{cat:"discovery",level:2,title:"Fantasy on paper",body:"Separately write a fictional scenario you find intriguing. Exchange notes, read them privately, and only discuss or adapt ideas you both choose."},
+{cat:"discovery",level:3,title:"Yes / maybe / no",body:"Choose five glossary topics. Each privately marks yes, maybe or no. Reveal only when both are ready; shared yeses can become future card ideas."},
+{cat:"connection",level:1,title:"The check-in",body:"Each say one thing that helps you feel wanted, one thing that helps you feel safe, and one way you'd like to reconnect tonight."},
+{cat:"connection",level:2,title:"Massage menu",body:"Offer a five-minute shoulder or hand massage. Ask about pressure first, avoid sore or injured areas, and check in as you go."},
+{cat:"connection",level:2,title:"Private photo theme",body:"Create a fully clothed, private portrait series using a theme you both choose—cinematic, playful or glamorous. Agree on storage and deletion before taking photos."},
+{cat:"connection",level:3,title:"Design your own date",body:"Together plan a three-part date: one anticipation activity, one shared experience and one wind-down ritual. Each partner gets one veto and one surprise choice."},
+{cat:"wild",level:1,title:"Coin-flip adventure",body:"Name two harmless activities, assign one to heads and one to tails, then flip a coin. Either person can veto the result."},
+{cat:"wild",level:2,title:"Mystery envelope",body:"Each write one mutually comfortable activity on a slip of paper. Fold, mix and draw one. Read it aloud and decide together whether to do it."},
+{cat:"wild",level:2,title:"Invent a new ritual",body:"Create a two-minute private ritual that means 'I'm in the mood to connect'. It must be easy to decline or change."},
+{cat:"wild",level:3,title:"The adventure proposal",body:"Each propose one new adult experience you'd be curious to research together. Do not try it tonight; first look up reliable safety information and discuss limits."}
+];
+const glossary=[
+["Aftercare","A mutually agreed check-in and care routine after an intense or emotionally charged activity. It might include water, a blanket, reassurance or quiet time.","Agree what each person needs before a scene."],
+["BDSM","An umbrella term covering bondage and discipline, dominance and submission, and sadism and masochism.","Consent, negotiation, communication and risk awareness are essential."],
+["Bondage","Consensual restriction of movement using purpose-made equipment or other agreed methods.","Avoid neck restraint, circulation restriction, unsafe knots and anything that prevents an immediate release."],
+["Dominant","A person who takes a directing role within a negotiated dynamic.","A role is not permission to ignore boundaries."],
+["Submissive","A person who consensually gives up some control within an agreed dynamic.","The submissive retains the right to pause or stop."],
+["Switch","Someone who enjoys taking either a dominant or submissive role, depending on context.","Discuss roles rather than assuming them."],
+["Brat","A consensual roleplay style involving playful resistance or cheeky challenges.","Agree what is pretend and what is a real no."],
+["Impact play","Consensual play involving impact or striking.","It carries injury risks; learn anatomy, safer technique and aftercare from reputable specialist education before considering it."],
+["Sensation play","Exploring contrasting sensations such as soft textures, temperature, sound or pressure.","Use body-safe items; avoid extreme heat, cold, sharp objects and irritants."],
+["Roleplay","Acting out a fictional scenario or characters.","Agree the premise, limits, stop signal and how to end the scene."],
+["Safeword","A pre-agreed word or signal that pauses or stops an activity.","Use a simple system such as green / yellow / red; non-verbal signals matter too."],
+["Negotiation","Discussing interests, limits, risks, safer practices and aftercare before an activity.","A maybe is not a yes. Revisit agreements whenever needed."],
+["Fetish","A strong erotic interest in a particular object, material, body focus or scenario.","Having an interest doesn't mean you need to act on it."],
+["Voyeurism","An interest in watching, in contexts where everyone involved has knowingly consented.","Secret recording or watching people without consent is not acceptable."],
+["Exhibitionism","An interest in being seen in a sexual or intimate context.","Keep it private or use spaces where every observer has explicitly consented."],
+["Wax play","A form of sensation play involving wax.","Burn risk is real; do not improvise. Research specialist safety guidance and avoid unsuitable wax, sensitive areas and high temperatures."]
+];
+let level=2,turn=0,current=null,used=new Set(),saved=JSON.parse(localStorage.getItem("ad_saved")||"[]"),custom=JSON.parse(localStorage.getItem("ad_custom")||"[]"),paused=false;
 const $=id=>document.getElementById(id);
-let mood='mix',heat=3,round=0,turn=0,last=-1,activePool=[],paused=false;
-let custom=JSON.parse(localStorage.getItem('ad-custom')||'[]');
-const names=['PLAYER ONE','PLAYER TWO'];
-const labels={flirt:'FLIRT',dare:'DARE',connect:'GET CLOSER',wild:'WILDCARD',custom:'YOUR CHALLENGE'};
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0)}
-document.querySelectorAll('.mood').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mood').forEach(x=>x.classList.remove('chosen'));b.classList.add('chosen');mood=b.dataset.mood});
-$('heat').oninput=e=>{heat=+e.target.value;$('heatName').textContent=['','SOFT · LEVEL 1','SPICY · LEVEL 2','WILD · LEVEL 3'][heat]};
-function poolFor(){let p=[];if(mood==='mix')p=[...bank.flirt,...bank.dare,...bank.connect,...bank.wild];else if(mood==='custom')p=custom.map(t=>({e:'✍️',t,d:'Your custom challenge. Make it your own.',min:1}));else p=[...bank[mood]];return p.filter(x=>x.min<=heat)}
-function draw(){activePool=poolFor();if(!activePool.length){$('challenge').textContent='Add a custom challenge to get started.';$('detail').textContent='Tap “Add a custom challenge” below.';return}
-let i=Math.floor(Math.random()*activePool.length);if(activePool.length>1&&i===last)i=(i+1)%activePool.length;last=i;let p=activePool[i];round++;turn=(round-1)%2;
-$('category').textContent=p.label||((mood==='mix')?'A LITTLE OF EVERYTHING':labels[mood]);$('who').textContent=names[turn];$('round').textContent=String(round).padStart(2,'0');$('tag').textContent='THE CHALLENGE';$('emoji').textContent=p.e;$('challenge').textContent=p.t;$('detail').textContent=p.d;$('heatTag').textContent='LEVEL '+heat;$('turnHint').textContent='Hand the phone to '+names[turn]+'. Both of you can pass.';
-}
-$('playBtn').onclick=()=>{round=0;last=-1;draw();show('play')};
-$('doneBtn').onclick=draw;$('skipBtn').onclick=()=>{draw()};
-$('addBtn').onclick=()=>{renderCustom();show('custom')};$('backBtn').onclick=()=>show('play');
-$('saveCustom').onclick=()=>{let t=$('customText').value.trim();if(!t)return alert('Write a challenge first.');custom.push({text:t,type:$('customType').value});localStorage.setItem('ad-custom',JSON.stringify(custom));$('customText').value='';renderCustom();};
-function renderCustom(){$('customList').innerHTML='';custom.forEach((c,i)=>{let div=document.createElement('div');div.className='customitem';let span=document.createElement('span');span.textContent=c.text;let del=document.createElement('button');del.textContent='Remove';del.onclick=()=>{custom.splice(i,1);localStorage.setItem('ad-custom',JSON.stringify(custom));renderCustom()};div.append(span,del);$('customList').append(div)});}
-$('pauseBtn').onclick=()=>openModal('Pause & check in','Take a breath, get comfortable and agree whether you want to continue. You can stop the game at any time.');
-$('helpBtn').onclick=()=>openModal('The only rule is mutual fun','This game is for consenting adults. Talk about boundaries before playing. Either person can pass, pause or stop—no explanation required. Never pressure, record or share private moments.');
-function openModal(t,d){$('modalTitle').textContent=t;$('modalText').textContent=d;$('modal').showModal()}
-$('closeModal').onclick=()=>$('modal').close();$('modalStay').onclick=()=>$('modal').close();$('modalHome').onclick=()=>{$('modal').close();show('home')};
-renderCustom();
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1900)}
+document.querySelectorAll(".level").forEach(b=>b.onclick=()=>{level=+b.dataset.level;document.querySelectorAll(".level").forEach(x=>x.classList.toggle("active",x===b));$("levelLabel").textContent="LEVEL "+level});
+function deckCards(){let d=$("deck").value;return [...cards,...custom.map(c=>({...c,cat:c.cat||"wild"}))].filter(c=>(d==="all"||c.cat===d)&&c.level<=level&&(!$("skipUsed").checked||!used.has(c.title)))}
+function draw(){if(paused){toast("Resume the session first.");return}let pool=deckCards();if(!pool.length){toast("No cards left in this deck. Change deck or reset.");return}current=pool[Math.floor(Math.random()*pool.length)];turn++;$("turnTitle").textContent=(turn%2?$("p1").value:$("p2").value)+"'s turn";$("counter").textContent=turn+" drawn";$("category").textContent=current.cat.toUpperCase();$("levelLabel").textContent="LEVEL "+current.level;$("card").querySelector(".card-content").innerHTML=`<p class="card-number">CARD ${String(turn).padStart(2,"0")}</p><h3>${esc(current.title)}</h3><p>${esc(current.body)}</p>`;$("fav").disabled=false;$("fav").textContent=saved.some(x=>x.title===current.title)?"♥ Saved":"♡ Save";if($("skipUsed").checked)used.add(current.title)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("draw").onclick=draw;$("pass").onclick=()=>{toast("Passed — no explanation needed.");draw()};$("fav").onclick=()=>{if(!current)return;if(!saved.some(x=>x.title===current.title))saved.push(current);localStorage.setItem("ad_saved",JSON.stringify(saved));$("fav").textContent="♥ Saved";toast("Saved on this device.")};
+$("pause").onclick=()=>{paused=!paused;$("pause").textContent=paused?"Resume session":"Pause session";toast(paused?"Session paused.":"You're back in.")};
+$("end").onclick=()=>{turn=0;used.clear();current=null;paused=false;$("pause").textContent="Pause session";$("turnTitle").textContent="Player One's turn";$("counter").textContent="Session reset";$("card").querySelector(".card-content").innerHTML="<p class='card-number'>READY</p><h3>Fresh start</h3><p>Choose a deck and draw when you're ready.</p>";$("fav").disabled=true;toast("Session reset.")};
+function drawer(title,html){$("drawerTitle").textContent=title;$("drawerBody").innerHTML=html;$("drawer").classList.remove("hidden");$("drawer").scrollIntoView({behavior:"smooth",block:"start"})}
+$("closeDrawer").onclick=()=>$("drawer").classList.add("hidden");
+$("showGlossary").onclick=()=>drawer("Kink glossary",glossary.map(([a,b,c])=>`<div class="term"><strong>${esc(a)}</strong><p>${esc(b)}</p><small>Safety: ${esc(c)}</small></div>`).join(""));
+$("showSaved").onclick=()=>drawer("Saved cards",saved.length?saved.map(c=>`<div class="term"><strong>${esc(c.title)}</strong><p>${esc(c.body)}</p></div>`).join(""):"<p>No saved cards yet. Tap ♡ Save on a card you like.");
+$("showCustom").onclick=()=>drawer("Create a custom card",`<label>Card title</label><input id="customTitle" maxlength="55" placeholder="Give it a memorable name"><label>Deck</label><select id="customDeck"><option value="tease">Tease</option><option value="power">Power & roleplay</option><option value="senses">Senses</option><option value="discovery">Discovery</option><option value="connection">Connection</option><option value="wild">Wild</option></select><label>Activity instructions</label><textarea id="customBody" maxlength="500" placeholder="Write a clear activity. Include how to stop or adapt it."></textarea><button class="primary" id="saveCustom">Save custom card</button>`);
+document.addEventListener("click",e=>{if(e.target.id==="saveCustom"){let title=$("customTitle").value.trim(),body=$("customBody").value.trim();if(!title||!body){toast("Add a title and instructions.");return}custom.push({title,body,cat:$("customDeck").value,level:2});localStorage.setItem("ad_custom",JSON.stringify(custom));toast("Custom card saved.");$("drawer").classList.add("hidden")}}); 
+$("showRules").onclick=()=>drawer("Boundaries & safety",`<h3>Before you play</h3><ul><li>Both players must be adults (18+) and freely consenting.</li><li>Agree what is welcome, maybe, and off-limits before starting.</li><li>Use a clear stop system: green = continue, yellow = pause/check in, red = stop.</li><li>Either person can pass, change a card or end the session without explaining.</li><li>Never use intoxication, pressure, surprise restraint or recording to bypass consent.</li><li>For higher-risk kink, research specialist safety guidance first. Do not improvise with breath restriction, choking, dangerous temperatures, sharp objects or circulation-restricting restraints.</li><li>Check in afterwards and offer the aftercare you agreed on.</li></ul><p><strong>Curiosity is not consent.</strong> A card is an invitation, not an instruction that must be followed.</p>`);
+$("installHelp").onclick=()=>alert("On iPhone: open this site in Safari → Share → Add to Home Screen. For offline use, publish it over HTTPS first.");
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));

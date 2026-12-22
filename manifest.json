@@ -1,1 +1,15 @@
-{"name":"After Dark — Wild Edition","short_name":"After Dark","description":"A playful, adventurous couples game for two consenting adults.","start_url":"./","scope":"./","display":"standalone","background_color":"#100912","theme_color":"#100912","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "name": "After Dark \u2014 Unlocked",
+  "short_name": "After Dark",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#10090d",
+  "theme_color": "#10090d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
